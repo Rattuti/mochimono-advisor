@@ -1158,6 +1158,7 @@
       rm.className = "rm";
       rm.type = "button";
       rm.textContent = "✕";
+      rm.setAttribute("aria-label", "「" + m.name + "」を削除");
       rm.addEventListener("click", function () {
         state.members.splice(idx, 1);
         state.items.forEach(function (item) {
@@ -1311,6 +1312,7 @@
     rmBtn.className = "rm-btn";
     rmBtn.type = "button";
     rmBtn.textContent = "削除";
+    rmBtn.setAttribute("aria-label", "「" + item.name + "」を削除");
     rmBtn.addEventListener("click", function () {
       state.items = state.items.filter(function (i) { return i.id !== item.id; });
       renderAll();
@@ -1369,6 +1371,10 @@
         if (!q || q < 1) q = 1;
         item.quantity = q;
       }, function () { return { "個数": item.quantity }; });
+    });
+    // 品名・メモ欄と同様、Enterで確定できるようにする(blur()でchangeを発火)。
+    quantityInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") quantityInput.blur();
     });
     return quantityInput;
   }
@@ -1453,6 +1459,7 @@
     expandBtn.style.display = "block";
     var checkedCount = selfCheckedCount(item.selfChecks);
     expandBtn.textContent = (item.expanded ? "▾ " : "▸ ") + "自問" + checkedCount + "/" + SELF_QUESTIONS.length;
+    expandBtn.setAttribute("aria-expanded", item.expanded ? "true" : "false");
     expandBtn.addEventListener("click", function () {
       item.expanded = !item.expanded;
       renderAll();
@@ -1560,6 +1567,10 @@
         var v = parseInt(properQtyInput.value, 10);
         item.properQuantity = (v && v >= 1) ? v : null;
       }, function () { return { "適正数": item.properQuantity }; });
+    });
+    // 品名・メモ欄と同様、Enterで確定できるようにする(blur()でchangeを発火)。
+    properQtyInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") properQtyInput.blur();
     });
     properQtyLabel.appendChild(properQtyInput);
     breakdownBlock.appendChild(properQtyLabel);
@@ -1976,6 +1987,7 @@
 
       var rmBtn = document.createElement("button");
       rmBtn.type = "button"; rmBtn.className = "rm-btn"; rmBtn.textContent = "削除";
+      rmBtn.setAttribute("aria-label", "「" + rule.category + "」の収集ルールを削除");
       rmBtn.addEventListener("click", function () {
         wasteState.rules = wasteState.rules.filter(function (r) { return r.id !== rule.id; });
         saveWasteSettings(); renderWasteRuleList(); renderWasteCalendar();
