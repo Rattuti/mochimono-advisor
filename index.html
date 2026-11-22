@@ -882,9 +882,19 @@
     return SELF_QUESTIONS.reduce(function (n, q) { return n + (selfChecks[q.id] ? 1 : 0); }, 0);
   }
 
+  // toISOString()はUTC基準のため、日本時間では日付が切り替わる直前(夕方〜深夜)に
+  // 実際のローカル日付より最大9時間古い日付が返ってしまう(週次点検で発見)。
+  // 保管期限の判定・診断日の記録はユーザーのローカル日付で行うべきなのでこちらを使う。
+  function localDateStr(d) {
+    d = d || new Date();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+
   function isRetentionActive(item) {
     if (!item.retentionUntil) return false;
-    var today = new Date().toISOString().slice(0, 10);
+    var today = localDateStr();
     return item.retentionUntil >= today;
   }
 
@@ -2108,7 +2118,7 @@
         return document.getElementById("mindsetQ" + i).checked;
       });
       var result = computeMindsetResult(answers);
-      var dateStr = new Date().toISOString().slice(0, 10);
+      var dateStr = localDateStr();
       member.mindsetScore = result.score;
       member.mindsetType = result.type;
       member.mindsetAnswers = answers;
