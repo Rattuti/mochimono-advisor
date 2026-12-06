@@ -1142,7 +1142,7 @@
 
   function renderCategorySelect(select, currentValue) {
     select.innerHTML = "";
-    addOption(select, "", "(未設定)");
+    addOption(select, "", "未設定");
     knownCategoryNames().forEach(function (name) {
       addOption(select, name, name);
     });
