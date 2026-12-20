@@ -17,9 +17,13 @@
     --muted: #736b67;
     --accent: #8b6b7a;
     --accent-dark: #6f4f5d;
-    --keep: #5a785f;
+    /* --keep・--letgoは背景var(--panel)(白)上では4.5:1(WCAG AA)を満たすが、
+       .stat .label等var(--bg)(#f7f4f3)上の小さい文字では4.48/4.49:1と
+       わずかに届かないため、見た目をほぼ変えない範囲でさらに少し暗くした
+       (vs bg: keep 4.73:1、letgo 4.76:1)。 */
+    --keep: #57745c;
     --consider: #866526;
-    --letgo: #b25168;
+    --letgo: #ac4e64;
   }
   * { box-sizing: border-box; }
   body {
@@ -129,7 +133,10 @@
   .cat-count-hint { display: block; font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; white-space: normal; }
   .method-note { font-size: var(--fs-xs); color: var(--muted); white-space: normal; margin-top: 4px; }
   .research-btn {
-    display: block; background: none; border: 1px solid var(--border); color: var(--accent);
+    /* --accentは背景var(--panel)(白)前提では4.69:1でAA(4.5:1)を満たすが、この
+       ボタンは実際には.self-q-row td(背景var(--bg))の上に置かれ4.28:1まで
+       落ちてしまうため、ここだけ--accent-dark(同配色でより暗い、背景bg比6.5:1)を使う。 */
+    display: block; background: none; border: 1px solid var(--border); color: var(--accent-dark);
     font-size: var(--fs-xs); padding: 2px 6px; border-radius: 4px; margin-top: 4px; white-space: normal;
     text-decoration: none; text-align: center; box-sizing: border-box; cursor: pointer;
   }
